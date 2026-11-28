@@ -263,6 +263,178 @@
 		}
 	];
 
+	var caseStudies = {
+		delphi: [
+			['Project overview', 'Project DELPHI explores an autonomous buoy network and dispatcher dashboard for detecting and verifying distress incidents involving vessels that may be invisible to conventional tracking.'],
+			['Exploration / Discovery', 'Interviews with search-and-rescue coordinators highlighted delayed alerts as a critical risk. Detection needs to work passively, while dispatchers need clear alert priorities that avoid fatigue from false alarms.'],
+			['UX design process', 'A three-tier verification flow combines external reports, buoy sensor anomalies, and drone checks. High-contrast alert cards and live drift-vector overlays make urgency and projected vessel locations easier to scan.'],
+			['Final design', 'The concept pairs a dispatcher telemetry dashboard with STM32U5 sensor nodes using thermal infrared sensors and accelerometers. The dashboard proposes 60-second drift updates and a thermal-drone verification flow.'],
+			['Impact', 'Laboratory proof-of-concept testing demonstrated a simulated detection-to-verification sequence in under two minutes, with staged verification intended to reduce false deployments.'],
+			['Learnings', 'Crisis interfaces depend on clear urgency cues and actionable information. Sensor data becomes useful to people only when translated into understandable decisions.']
+		],
+		'slumbering-mystic-garden': [
+			['Project overview', 'The Slumbering Mystic Garden is an embodied mixed-reality installation where visitors draw paper butterflies, bring them to life on a spatial display, and guide them with body movement.'],
+			['Exploration / Discovery', 'Observation of visitors moving between high-energy attractions showed that text-heavy mini-games interrupted immersion. Iterations pointed to arm-flapping as an intuitive, joyful gesture for making a butterfly fly.'],
+			['UX design process', 'A softly lit room, moss mats, glowing tables, and a clear path guide visitors toward a butterfly-scanning station. OpenCV detects the drawings, while MediaPipe maps arm movement to butterfly flight.'],
+			['Final design', 'Visitors color and scan a paper butterfly, then use their arms to control it on a large display. Synchronized movement can trigger a shared rainbow light effect.'],
+			['Impact', 'Trial visitors spontaneously coordinated their movements without verbal instructions, and could keep their paper drawings as souvenirs connecting the physical and digital experience.'],
+			['Learnings', 'Physical-first interactions can create stronger emotional resonance than complex on-screen instructions. The room itself can communicate where to go and what to do.']
+		],
+		'mystic-garden': [
+			['Project overview', 'This Research through Design study used the Mystic Garden installation to investigate how room layout, props, and spatial affordances influence visitor agency and immersion.'],
+			['Exploration / Discovery', 'Early versions included multiple stamp tables, wands, and instruction posters. These competing cues confused visitors and created bottlenecks, revealing the value of testing the physical environment as part of the interface.'],
+			['UX design process', 'Across three iterative redesign cycles, redundant props were removed, a floor-based interaction mat was introduced, and directional light paths clarified movement. Video observation tracked visitor routes, dwell time, and interaction.'],
+			['Final design', 'The streamlined layout centers on one scanning workstation, a floor interaction mat, and an unobstructed projection, with ambient lighting drawing attention to key activity areas.'],
+			['Impact', 'The study reported doubled visitor dwell time after simplifying the room and used the iterations to formulate spatial design guidance for physical-digital installations.'],
+			['Learnings', 'A physical environment is part of the user interface. Removing props and interactions can improve agency more than adding new features.']
+		],
+		carl: [
+			['Project overview', 'Carl is a chameleon-shaped social robot designed to offer hospitalized children non-verbal distraction and comfort during medical procedures.'],
+			['Exploration / Discovery', 'HRI literature informed a zoomorphic design that can feel warm without implying human-level conversation. Expressive lights and semantic-free sounds offer ways to communicate affect without speech.'],
+			['UX design process', 'A 3D-printed internal frame supports a servo-driven neck, face tracking, and LED eye expressions. Tactile back panels add a simple color-matching game for distraction.'],
+			['Final design', 'The prototype combines a soft plush exterior, face-tracking head movement, expressive LED eyes, chirp audio, and an interactive game on its back.'],
+			['Impact', 'Live demonstrations showed children approaching, petting, and engaging in non-verbal play with the robot, supporting further exploration of the comforting form and interaction.'],
+			['Learnings', 'Setting realistic expectations is important in social-robot design. Combining tactile, visual, and audio cues creates a richer presence without requiring natural-language interaction.']
+		],
+		'robot-cuteness': [
+			['Project overview', 'This bachelor thesis examined how robot appearance and scenario framing influence empathy toward a robot and a person affected by a robot error.'],
+			['Exploration / Discovery', 'The study drew on cuteness, mind-perception, and empathy research to ask whether visual cuteness softens judgments of robot mistakes at the expense of empathy for a human victim.'],
+			['UX design process', 'A 2×4 factorial study compared cute and non-cute robot images across four narrative framings. Standardized privacy-violation scenarios and established cuteness and empathy measures were used with 241 participants.'],
+			['Final design', 'The research produced a quantitative framework relating visual features and scenario framing to empathy and blame judgments, analyzed using ANOVA and regression.'],
+			['Impact', 'Results indicated that perceived cuteness increased empathy for a robot without reducing empathy for the human victim. Socio-emotional framing increased forgiveness, while combining it with high cuteness could overload cues.'],
+			['Learnings', 'Visual design can shape responses to robot failures, making careful measurement and ethical consideration essential when designing social robots.']
+		],
+		hex2o: [
+			['Project overview', 'Hex2O is an affordable shower-monitoring concept pairing a self-installable water and temperature meter with a mobile app for tracking consumption.'],
+			['Exploration / Discovery', 'Existing smart meters can be costly or difficult to install. Students and renters need an inexpensive device that installs quickly and encourages conservation without abruptly shutting off water.'],
+			['UX design process', 'A waterproof 3D-printed enclosure houses an Arduino Nano, flow and temperature sensors, buzzer, and Bluetooth. The app concept supports personal limits and historical consumption views.'],
+			['Final design', 'The hexagonal device provides gentle audio feedback when a chosen limit is reached, while the companion app presents shower metrics, cost estimates, and conservation badges.'],
+			['Impact', 'Lab testing reported a flow-measurement error below 3.5% at 10 L. The prototype cost €43.94, with an estimated potential saving of up to 7,700 L of water per user annually.'],
+			['Learnings', 'Gentle, timely feedback can support habit change without punitive controls. Calibration and careful component choices help keep a useful prototype affordable.']
+		],
+		flowering: [
+			['Project overview', 'Flowering is a domestic digital-physical concept that encourages everyday movement among older women with limited mobility through a calm, nature-based metaphor.'],
+			['Exploration / Discovery', 'Literature review, interviews, and co-design sessions highlighted that rigid targets and medicalized devices can feel stigmatizing. Participants’ movement is often connected to daily routines and social visits.'],
+			['UX design process', 'The interface was shaped like a framed watercolor, decorative botanical sensor clips were designed for mobility aids, and personal goals were scaled to each person’s capacity.'],
+			['Final design', 'Movement gradually blooms a digital flower on a home display; when activity drops, the plant rests rather than dying. An optional private community garden supports sharing with friends.'],
+			['Impact', 'The project developed a design framework for a dignified, non-clinical activity intervention that values personal progress over universal step counts.'],
+			['Learnings', 'Health technology should protect dignity and fit the home. Progress indicators should reflect individual ability instead of comparing people against a single standard.']
+		],
+		'crossing-the-road': [
+			['Project overview', 'Crossing the Road explores a hands-free radar and haptic aid to help visually impaired pedestrians judge approaching traffic at uncontrolled crossings.'],
+			['Exploration / Discovery', 'Interviews and surveys with 17 people highlighted the need to keep hands free, avoid audio cues masked by traffic, and place sensors somewhere stable rather than on a moving cane.'],
+			['UX design process', 'The team calculated an 82.44 m detection requirement for a defined road-crossing scenario, developed MATLAB MFSK processing to filter unwanted targets, and designed distinct wrist vibration patterns.'],
+			['Final design', 'A shoulder-mounted radar harness provides a stable view of traffic, while a wristband communicates standby, safe-to-cross, and approaching-hazard states through haptics.'],
+			['Impact', 'MATLAB simulations demonstrated range and velocity tracking beyond 82.4 m under free-space conditions. The work established a proof of concept rather than a validated safety product.'],
+			['Learnings', 'Sensor placement is as important as signal processing. In safety-critical settings, clear and dependable feedback is essential to user confidence.']
+		],
+		adhdino: [
+			['Project overview', 'ADHDino is a guided visual programming environment designed to make introductory coding more manageable for teens with ADHD.'],
+			['Exploration / Discovery', 'Research on working memory and executive function informed the need to reduce the number of choices visible at once and break larger programming tasks into short, achievable steps.'],
+			['UX design process', 'A guided sidebar limits instructions to at most three blocks at a time. Progress feedback, an animated mascot, a Pomodoro rest cycle, and hands-on Arduino tutorials support focus.'],
+			['Final design', 'The web IDE combines a simplified Blockly workspace with micro-step guidance and physical projects such as LED Tic-Tac-Toe and Simon Says.'],
+			['Impact', 'The project delivered a functional learning platform and reported successful hardware execution by neurodiverse testers using the guided activities.'],
+			['Learnings', 'Reducing choice overload and making progress visible can support a wide range of learners. Gamified feedback works best when it reinforces meaningful progress.']
+		],
+		'parental-support': [
+			['Project overview', 'This workplace support platform helps returning mothers locate, reserve, and learn about workplace lactation rooms while providing optional peer support.'],
+			['Exploration / Discovery', 'Interviews and journey mapping surfaced stress caused by unclear room locations, key handoffs, limited privacy, and social isolation. Employees need transparent availability and practical facility information.'],
+			['UX design process', 'The concept combines an interactive floor plan with available, occupied, and reserved states; lightweight booking; anonymous check-in; room amenity details; and a peer forum.'],
+			['Final design', 'A responsive web prototype brings together room discovery, reservations, amenity verification, reviews, and an employee community board.'],
+			['Impact', 'Think-aloud evaluations with three participants indicated that visible room status and simpler booking could reduce access friction and uncertainty.'],
+			['Learnings', 'Privacy and anonymity matter when designing workplace tools for personal health routines. Clear operational status can prevent unnecessary coordination and embarrassment.']
+		],
+		'adhd-warehouse-game': [
+			['Project overview', 'This two-player cooperative game concept explores executive-function strategies through an asymmetric warehouse-management challenge.'],
+			['Exploration / Discovery', 'The design mapped different planning and execution challenges to complementary player roles, asking how play could make communication and cognitive strategies tangible.'],
+			['UX design process', 'The Manager plans schedules but cannot see aisle obstacles; the Floor Worker navigates the warehouse but cannot see order priorities. Mandatory role swaps expose both players to each perspective.'],
+			['Final design', 'The game blueprint includes separate planning and navigation interfaces, conveyor-jam events, shared objectives, and communication reward loops.'],
+			['Impact', 'The project produced a game-design framework in which information asymmetry creates a practical reason to communicate, coordinate, and delegate.'],
+			['Learnings', 'Game mechanics can make abstract cognitive challenges discussable. Asymmetric roles need balanced information so that cooperation remains meaningful.']
+		],
+		grolsch: [
+			['Project overview', 'This study evaluated Grolsch Connect, Royal Grolsch’s B2B ordering portal, to understand why hospitality businesses continued to place tank-beer orders by phone.'],
+			['Exploration / Discovery', 'Nine participants completed eye-tracking and think-aloud sessions. Six missed the minimum order quantity hidden in a hover tooltip, and five struggled to find previous orders in nested account navigation.'],
+			['UX design process', 'The redesign recommendations create a linear select–verify–confirm flow, make minimum-order requirements visible beside quantity controls, and promote saved orders to the dashboard.'],
+			['Final design', 'The study delivered a low-clutter ordering framework that prioritizes visible constraints, immediate price and delivery information, and direct access to repeat orders.'],
+			['Impact', 'The research gave Royal Grolsch an actionable redesign blueprint grounded in observed usability and eye-tracking evidence.'],
+			['Learnings', 'Critical transaction information should never depend on hover. B2B users need speed and transparency more than promotional visual content.']
+		],
+		'notifications-sart': [
+			['Project overview', 'This controlled study investigated whether unattended phone notifications affect sustained attention when participants do not interact with their phones.'],
+			['Exploration / Discovery', 'The research extended prior work on phone notifications by separating passive alert exposure from active phone use and examining its effect during a cognitive task.'],
+			['UX design process', 'Forty-eight students completed a Sustained Attention to Response Task. The protocol compared a baseline block with a block where the experimental group received notification sounds or vibrations.'],
+			['Final design', 'The study analyzed reaction times, commission errors, and omission errors using statistical comparisons of the task conditions.'],
+			['Impact', 'The results reported a significant increase in commission errors following unattended notification cues, suggesting that passive alerts can disrupt sustained attention.'],
+			['Learnings', 'Notification design should support batching and focus modes. A controlled baseline is necessary to isolate the effect of a specific interruption.']
+		],
+		'padel-anc': [
+			['Project overview', 'This acoustic engineering study explored an active noise-control system intended to reduce low-frequency noise from mobile padel courts near residential areas.'],
+			['Exploration / Discovery', 'Analysis focused on how low-frequency impact sounds travel beyond courts and how destructive phase interference could potentially reduce sound at selected locations.'],
+			['UX design process', 'Bose Modeler simulations informed reference microphone placement near impact walls and secondary speakers around court perimeters.'],
+			['Final design', 'The proposed system combines impact sensing, real-time phase inversion, and directional anti-noise speakers positioned around a temporary court.'],
+			['Impact', 'Simulation work produced a feasibility framework and array layout for further measurement; it did not establish real-world noise reduction.'],
+			['Learnings', 'Acoustic experience affects the surrounding community as well as players. Field testing and careful sensor placement are essential for validating active noise-control concepts.']
+		],
+		dancehub: [
+			['Project overview', 'DanceHub is a choreography learning and rehearsal platform that brings video practice, technique guidance, and formation planning together.'],
+			['Exploration / Discovery', 'Research included surveys with 16 dancers, a two-week diary study with five dancers across 14 practice sessions, and three interviews. Participants patched together separate tools for mirroring, looping, and formations.'],
+			['UX design process', 'The prototype integrates mirrored playback, adjustable speed and A–B loops, Technique Mode with step breakdowns, and desktop formation planning paired with mobile controls.'],
+			['Final design', 'A high-fidelity Figma prototype supports individual rehearsal, step-by-step learning, song discovery, and group formation maps.'],
+			['Impact', 'Task-based usability evaluations informed a connected set of rehearsal features intended to help dancers practise with greater focus and motivation.'],
+			['Learnings', 'Everyday workarounds reveal unmet needs. Supporting both physical practice and lower-energy mental preparation creates a more complete learning experience.']
+		],
+		'instagram-life-satisfaction': [
+			['Project overview', 'This qualitative study explored how everyday Instagram use relates to young adults’ life satisfaction, mood, motivation, and social comparison.'],
+			['Exploration / Discovery', 'Participants completed morning and evening diaries over three days, recording usage, content, and emotional shifts. Reflexive thematic analysis identified boredom and procrastination as common triggers.'],
+			['UX design process', 'Diary entries were coded to compare experiences across content types and identify both positive inspiration and negative comparison patterns.'],
+			['Final design', 'The study produced a thematic framework connecting content, emotional trajectories, and reported behavior to inform digital-wellbeing design.'],
+			['Impact', 'Participants often described positive responses to friends’ updates and creative content, challenging the assumption that social comparison is uniformly negative.'],
+			['Learnings', 'Qualitative evidence can complicate popular narratives about technology. Short, in-the-moment diaries capture emotional context that retrospective accounts may miss.']
+		],
+		hooked: [
+			['Project overview', 'Hooked! is a 2D Unity platformer in which a fisherman uses a versatile fishing rod to navigate hazardous levels.'],
+			['Exploration / Discovery', 'The design applied Mechanics–Dynamics–Aesthetics and Self-Determination Theory to balance competence through gradual learning, autonomy through route choice, and relatedness through humorous dialogue.'],
+			['UX design process', 'Custom C# physics in Unity’s FixedUpdate loop supports three grapple modes: swinging to build momentum, pulling toward targets, and vaulting over obstacles.'],
+			['Final design', 'The playable PC game features four biomes, hazards, dialogue cutscenes, a speedrun timer, and responsive visual and audio feedback.'],
+			['Impact', 'The team delivered a functional Unity game that combines deterministic movement mechanics with a light narrative and distinct environments.'],
+			['Learnings', 'Precise movement relies on consistent physics. Strong visual and audio feedback helps difficult mechanics feel responsive and rewarding.']
+		]
+	};
+
+	var projectCards = {
+		delphi: { type: 'Dashboard · IoT', filters: ['hardware-systems', 'ux-research'] },
+		'slumbering-mystic-garden': { type: 'Mixed reality', filters: ['xr-spatial', 'games-interactive'] },
+		'mystic-garden': { type: 'Spatial experience', filters: ['xr-spatial', 'ux-research'] },
+		carl: { type: 'Social robot', filters: ['hardware-systems', 'health-accessibility', 'ux-research'] },
+		'robot-cuteness': { type: 'HRI research', filters: ['ux-research'] },
+		hex2o: { type: 'IoT app', filters: ['ui-apps', 'hardware-systems'] },
+		flowering: { type: 'Health concept', filters: ['health-accessibility', 'ui-apps', 'ux-research'] },
+		'crossing-the-road': { type: 'Assistive wearable', filters: ['health-accessibility', 'hardware-systems', 'ux-research'] },
+		adhdino: { type: 'Learning app', filters: ['ui-apps', 'games-interactive', 'health-accessibility'] },
+		'parental-support': { type: 'Service design', filters: ['ui-apps', 'health-accessibility', 'ux-research'] },
+		'adhd-warehouse-game': { type: 'Game concept', filters: ['games-interactive', 'health-accessibility'] },
+		grolsch: { type: 'B2B web UI', filters: ['ui-apps', 'ux-research'] },
+		'notifications-sart': { type: 'UX research', filters: ['ux-research', 'digital-wellbeing'] },
+		'padel-anc': { type: 'Acoustic system', filters: ['hardware-systems'] },
+		dancehub: { type: 'Dance app', filters: ['ui-apps', 'ux-research'] },
+		'instagram-life-satisfaction': { type: 'UX research', filters: ['ux-research', 'digital-wellbeing'] },
+		hooked: { type: 'Video game', filters: ['games-interactive'] }
+	};
+
+	projects.forEach(function(project) {
+		project.sections = caseStudies[project.slug];
+		if (!project.sections) {
+			throw new Error('Missing case-study content for project "' + project.slug + '".');
+		}
+		var cardDetails = projectCards[project.slug];
+		if (!cardDetails) {
+			throw new Error('Missing project card categories for project "' + project.slug + '".');
+		}
+		project.type = cardDetails.type;
+		project.filters = cardDetails.filters;
+	});
+
 	if (window.location.pathname.toLowerCase().endsWith('/project.html')) {
 		window.location.replace('projects.html' + window.location.search);
 		return;
@@ -273,83 +445,91 @@
 		return;
 	}
 
-	function createCard(project, index) {
-		var card = document.createElement('a');
-		card.className = 'project-card';
-		card.href = 'projects.html?project=' + encodeURIComponent(project.slug);
+	function createCard(project) {
+		var card = document.createElement('figure');
+		card.className = 'project-card creative-work';
+		card.dataset.filters = project.filters.join(' ');
+		card.dataset.search = [
+			project.title, project.type, project.category, project.summary, project.role,
+			project.context, project.methods, project.filters.join(' ').replace(/-/g, ' ')
+		].join(' ').toLowerCase();
 
-		var preview = document.createElement('span');
-		preview.className = 'project-preview ' + (project.previewClass || 'project-preview--case-study');
-		preview.setAttribute('aria-hidden', 'true');
-		card.appendChild(preview);
+		var link = document.createElement('a');
+		link.className = 'project-card__hit-area';
+		link.href = 'projects.html?project=' + encodeURIComponent(project.slug);
+		link.setAttribute('aria-label', 'View ' + project.title + ' case study');
+		card.appendChild(link);
 
-		var number = document.createElement('span');
-		number.className = 'project-card__number';
-		number.textContent = String(index + 1).padStart(2, '0');
-		card.appendChild(number);
+		var badge = document.createElement('span');
+		badge.className = 'project-card__badge';
+		badge.dataset.focus = project.filters[0];
+		badge.textContent = project.type;
+		card.appendChild(badge);
 
+		var caption = document.createElement('figcaption');
 		var type = document.createElement('span');
 		type.className = 'project-card__type';
 		type.textContent = project.category;
-		card.appendChild(type);
+		caption.appendChild(type);
 
 		var title = document.createElement('h3');
 		title.textContent = project.title;
-		card.appendChild(title);
+		caption.appendChild(title);
 
 		var summary = document.createElement('p');
 		summary.textContent = project.summary;
-		card.appendChild(summary);
-
-		var link = document.createElement('span');
-		link.className = 'project-card__link';
-		link.appendChild(document.createTextNode('Explore case study '));
-		var arrow = document.createElement('span');
-		arrow.setAttribute('aria-hidden', 'true');
-		arrow.textContent = '↗';
-		link.appendChild(arrow);
-		card.appendChild(link);
+		caption.appendChild(summary);
+		card.appendChild(caption);
 
 		return card;
 	}
 
-	projects.forEach(function(project, index) {
-		track.appendChild(createCard(project, index));
+	projects.forEach(function(project) {
+		track.appendChild(createCard(project));
 	});
 
+	var filterButtons = Array.from(document.querySelectorAll('.project-filter'));
+	var search = document.getElementById('project-search');
+	var results = document.getElementById('project-results');
 	var cards = Array.from(track.querySelectorAll('.project-card'));
-	var position = document.getElementById('projects-position');
-	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	var selectedFilters = new Set();
 
-	function updatePosition(scrollLeft) {
-		if (!cards.length || !position) {
-			return;
-		}
-
-		var cardStep = cards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
-		var currentScroll = typeof scrollLeft === 'number' ? scrollLeft : track.scrollLeft;
-		var firstVisible = Math.min(cards.length, Math.floor(currentScroll / cardStep) + 1);
-		position.textContent = String(firstVisible).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+	function updateProjects() {
+		var query = search.value.trim().toLowerCase();
+		var visibleCount = 0;
+		cards.forEach(function(card) {
+			var categories = card.dataset.filters.split(' ');
+			var matchesCategory = selectedFilters.size === 0 || categories.some(function(category) {
+				return selectedFilters.has(category);
+			});
+			card.hidden = !matchesCategory || !card.dataset.search.includes(query);
+			if (!card.hidden) {
+				visibleCount++;
+			}
+		});
+		filterButtons.forEach(function(button) {
+			var active = button.dataset.filter === 'all' ? selectedFilters.size === 0 : selectedFilters.has(button.dataset.filter);
+			button.classList.toggle('is-active', active);
+			button.setAttribute('aria-pressed', String(active));
+		});
+		results.textContent = visibleCount === 0 ? 'No projects found. Try a different search or category.' :
+			visibleCount + (visibleCount === 1 ? ' project' : ' projects') + ' found.';
 	}
 
-	function scrollProjects(direction) {
-		var maxScroll = track.scrollWidth - track.clientWidth;
-		var targetScroll = Math.max(0, Math.min(maxScroll, track.scrollLeft + direction * track.clientWidth));
-		track.scrollBy({ left: direction * track.clientWidth, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-		updatePosition(targetScroll);
-	}
-
-	document.getElementById('projects-previous').addEventListener('click', function() {
-		scrollProjects(-1);
+	filterButtons.forEach(function(button) {
+		button.addEventListener('click', function() {
+			var filter = button.dataset.filter;
+			if (filter === 'all') {
+				selectedFilters.clear();
+			} else {
+				selectedFilters.clear();
+				selectedFilters.add(filter);
+			}
+			updateProjects();
+		});
 	});
-
-	document.getElementById('projects-next').addEventListener('click', function() {
-		scrollProjects(1);
-	});
-
-	track.addEventListener('scroll', updatePosition, { passive: true });
-	window.addEventListener('resize', updatePosition);
-	updatePosition();
+	search.addEventListener('input', updateProjects);
+	updateProjects();
 
 	var projectSlug = new URLSearchParams(window.location.search).get('project');
 	if (!projectSlug) {
@@ -358,6 +538,10 @@
 
 	var overview = document.getElementById('projects-overview');
 	var projectView = document.getElementById('project-view');
+	if (!overview || !projectView) {
+		throw new Error('Project detail page is missing its overview or project view container.');
+	}
+
 	var projectIndex = projects.findIndex(function(project) {
 		return project.slug === projectSlug;
 	});
@@ -371,7 +555,6 @@
 		document.getElementById('project-title').textContent = 'Project not found';
 		document.getElementById('project-summary').textContent = 'That project is not available. Browse all projects to find another one.';
 		document.querySelector('.project-snapshot').classList.add('is-hidden');
-		document.querySelector('.project-case-navigation').classList.add('is-hidden');
 		return;
 	}
 
@@ -384,34 +567,29 @@
 	document.getElementById('project-context').textContent = project.context;
 	document.getElementById('project-methods').textContent = project.methods;
 
-	// Add images per project with: images: { hero|brief|problem|insight|design|outcome: { src, alt, caption } }
-	// Slots without an image render as a colored placeholder block.
 	var images = project.images || {};
 
-	function createSlot(key, label, extraClass) {
+	function createSlot(key, extraClass) {
 		var item = images[key];
+		if (!item) {
+			return null;
+		}
+
 		var figure = document.createElement('figure');
-		figure.className = 'project-image ' + (extraClass || '') + (item ? '' : ' is-placeholder');
+		figure.className = 'project-image ' + (extraClass || '');
 		figure.dataset.slot = key;
 
 		var frame = document.createElement('div');
 		frame.className = 'project-image__frame';
 
-		if (item) {
-			var image = document.createElement('img');
-			image.src = item.src;
-			image.alt = item.alt || '';
-			image.loading = 'lazy';
-			frame.appendChild(image);
-		} else {
-			var hint = document.createElement('span');
-			hint.className = 'project-image__hint';
-			hint.textContent = 'Image placeholder · ' + label;
-			frame.appendChild(hint);
-		}
+		var image = document.createElement('img');
+		image.src = item.src;
+		image.alt = item.alt || '';
+		image.loading = 'lazy';
+		frame.appendChild(image);
 		figure.appendChild(frame);
 
-		if (item && item.caption) {
+		if (item.caption) {
 			var caption = document.createElement('figcaption');
 			caption.textContent = item.caption;
 			figure.appendChild(caption);
@@ -419,39 +597,43 @@
 		return figure;
 	}
 
-	document.getElementById('project-hero').appendChild(createSlot('hero', 'project hero', 'project-image--hero'));
+	var heroSlot = createSlot('hero', 'project-image--hero');
+	if (heroSlot) {
+		var heroWrapper = document.getElementById('project-hero-section');
+		heroWrapper.style.backgroundImage = 'url(' + heroSlot.querySelector('img').src + ')';
+		heroWrapper.style.backgroundSize = 'cover';
+		heroWrapper.style.backgroundPosition = 'center';
+	}
 
 	var story = document.getElementById('project-story');
-	[
-		{ key: 'brief', title: 'The brief', content: project.brief },
-		{ key: 'problem', title: 'The problem', content: project.problem },
-		{ key: 'insight', title: 'Research insight', content: project.insight },
-		{ key: 'design', title: 'Design intent', content: project.design },
-		{ key: 'outcome', title: 'Outcome', content: project.outcome }
-	].forEach(function(section, index) {
+	var bgColors = ['#fff', '#f3eef5', '#fff', '#f3eef5', '#fff', '#f3eef5'];
+	project.sections.forEach(function(section, index) {
 		var sectionElement = document.createElement('section');
-		sectionElement.className = 'wrapper container project-story-section ' + (index % 2 === 0 ? 'style4' : 'style3');
+		sectionElement.className = 'wrapper project-section project-story-section';
+		sectionElement.style.backgroundColor = bgColors[index % bgColors.length];
 
+		var imageKey = section[0] === 'Final design' && images.design ? 'design' : section[0] === 'Impact' && images.outcome ? 'outcome' : '';
 		var row = document.createElement('div');
 		row.className = 'project-story-section__row' + (index % 2 === 1 ? ' is-reversed' : '');
 
 		var text = document.createElement('div');
 		text.className = 'project-story-section__text';
 		var heading = document.createElement('h2');
-		heading.textContent = section.title;
+		heading.textContent = section[0];
 		var paragraph = document.createElement('p');
-		paragraph.textContent = section.content;
+		paragraph.textContent = section[1];
 		text.appendChild(heading);
 		text.appendChild(paragraph);
 
 		row.appendChild(text);
-		row.appendChild(createSlot(section.key, section.title));
+		var imageSlot = createSlot(imageKey);
+		if (imageSlot) {
+			row.appendChild(imageSlot);
+		} else {
+			row.classList.add('is-text-only');
+		}
 		sectionElement.appendChild(row);
 		story.appendChild(sectionElement);
 	});
 
-	var previousIndex = (projectIndex + projects.length - 1) % projects.length;
-	var nextIndex = (projectIndex + 1) % projects.length;
-	document.getElementById('previous-project').href = 'projects.html?project=' + projects[previousIndex].slug;
-	document.getElementById('next-project').href = 'projects.html?project=' + projects[nextIndex].slug;
 })();

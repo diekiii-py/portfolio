@@ -27,6 +27,7 @@
 			</header>
 
 			<article id="main">
+				<div id="projects-overview">
 				<!-- Projects Header -->
 				<section class="wrapper style1 special projects-header">
 					<div class="inner">
@@ -39,77 +40,63 @@
 				<!-- Projects Grid Section -->
 				<section class="wrapper style3 special projects-grid-section">
 					<div class="inner">
-						<div class="row gtr-50 projects-grid" id="projects-track">
-							<!-- Projects will be dynamically loaded here -->
-							<div class="col-6 col-12-narrower">
-								<section class="project-card">
-									<div class="project-cover"></div>
-									<div class="project-description">
-										<h4>Description</h4>
-										<p class="project-meta"><strong>Grolsch</strong> <em>| UX research</em></p>
-									</div>
-								</section>
+						<div class="project-toolbar">
+							<div class="project-search">
+								<input type="search" id="project-search" aria-label="Search projects" placeholder="Search projects" autocomplete="off" />
 							</div>
-							<div class="col-6 col-12-narrower">
-								<section class="project-card">
-									<div class="project-cover"></div>
-									<div class="project-description">
-										<h4>Description</h4>
-										<p class="project-meta"><strong>DanceHub</strong> <em>| Concept Design</em></p>
-									</div>
-								</section>
-							</div>
-							<div class="col-6 col-12-narrower">
-								<section class="project-card">
-									<div class="project-cover"></div>
-									<div class="project-description">
-										<h4>Description</h4>
-										<p class="project-meta"><strong>Project DELPHI</strong> <em>| Dashboard Design</em></p>
-									</div>
-								</section>
-							</div>
-							<div class="col-6 col-12-narrower">
-								<section class="project-card">
-									<div class="project-cover"></div>
-									<div class="project-description">
-										<h4>Description</h4>
-										<p class="project-meta"><strong>+ View More</strong> <em>| Portfolio</em></p>
-									</div>
-								</section>
+							<div class="creative-filters project-filters" role="group" aria-label="Filter projects by focus">
+								<button type="button" class="creative-filter project-filter is-active" data-filter="all" aria-pressed="true">All work</button>
+								<button type="button" class="creative-filter project-filter" data-filter="ui-apps" aria-pressed="false">UI &amp; apps</button>
+								<button type="button" class="creative-filter project-filter" data-filter="xr-spatial" aria-pressed="false">XR &amp; spatial</button>
+								<button type="button" class="creative-filter project-filter" data-filter="games-interactive" aria-pressed="false">Games &amp; interactive</button>
+								<button type="button" class="creative-filter project-filter" data-filter="ux-research" aria-pressed="false">UX research</button>
+								<button type="button" class="creative-filter project-filter" data-filter="hardware-systems" aria-pressed="false">Hardware &amp; systems</button>
+								<button type="button" class="creative-filter project-filter" data-filter="health-accessibility" aria-pressed="false">Health &amp; accessibility</button>
+								<button type="button" class="creative-filter project-filter" data-filter="digital-wellbeing" aria-pressed="false">Digital wellbeing</button>
 							</div>
 						</div>
-						<footer>
+						<p class="project-results" id="project-results" role="status" aria-live="polite"></p>
+						<div class="row gtr-50 projects-grid" id="projects-track">
+						</div>
+						<footer class="projects-grid-footer">
 							<ul class="buttons">
 								<li><a href="index2.html" class="button">Back Home</a></li>
 							</ul>
 						</footer>
 					</div>
 				</section>
+				</div>
 
 				<!-- Hidden Project View Section -->
 				<section id="project-view" class="is-hidden">
-					<header class="special container project-intro">
-						<span class="icon solid fa-laptop"></span>
-						<p class="project-category" id="project-category"></p>
-						<h2 id="project-title"></h2>
-						<p id="project-summary"></p>
-					</header>
+					<div class="project-hero-wrapper" id="project-hero-section">
+						<div class="project-hero-overlay">
+							<h1 id="project-title"></h1>
+						</div>
+					</div>
 
-					<section class="wrapper style3 container project-snapshot">
-						<div class="row gtr-50">
-							<div class="col-4 col-12-narrower">
-								<section><header><h3>My role</h3></header><p id="project-role"></p></section>
-							</div>
-							<div class="col-4 col-12-narrower">
-								<section><header><h3>Context &amp; scope</h3></header><p id="project-context"></p></section>
-							</div>
-							<div class="col-4 col-12-narrower">
-								<section><header><h3>Methods &amp; tools</h3></header><p id="project-methods"></p></section>
-							</div>
+					<section class="project-intro wrapper project-section" style="background-color: #fff;">
+						<div class="container">
+							<p class="project-category" id="project-category"></p>
+							<p id="project-summary"></p>
 						</div>
 					</section>
 
-					<div class="container project-hero" id="project-hero"></div>
+					<section class="project-snapshot wrapper project-section" style="background-color: #f3eef5;">
+						<div class="container">
+							<div class="row gtr-50">
+								<div class="col-4 col-12-narrower">
+									<section><header><h3>My role</h3></header><p id="project-role"></p></section>
+								</div>
+								<div class="col-4 col-12-narrower">
+									<section><header><h3>Context &amp; scope</h3></header><p id="project-context"></p></section>
+								</div>
+								<div class="col-4 col-12-narrower">
+									<section><header><h3>Methods &amp; tools</h3></header><p id="project-methods"></p></section>
+								</div>
+							</div>
+						</div>
+					</section>
 
 					<div id="project-story"></div>
 
@@ -117,10 +104,6 @@
 						<ul class="buttons">
 							<li><a class="button" href="projects.html" id="back-to-projects">All Projects</a></li>
 						</ul>
-						<nav class="project-case-navigation" aria-label="Project navigation">
-							<a id="previous-project" href="projects.html">← Previous project</a>
-							<a id="next-project" href="projects.html">Next project →</a>
-						</nav>
 					</footer>
 				</section>
 			</article>

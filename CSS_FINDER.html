@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>CSS Finder - Find Any Element's Styles</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			font-family: monospace;
+			max-width: 1200px;
+			margin: 0;
+			padding: 20px;
+			background: #1e1e1e;
+			color: #d4d4d4;
+		}
+		h1 { color: #4ec9b0; margin: 0 0 20px 0; }
+		.search-box {
+			display: flex;
+			gap: 10px;
+			margin-bottom: 20px;
+		}
+		input {
+			flex: 1;
+			padding: 10px;
+			background: #252526;
+			color: #d4d4d4;
+			border: 1px solid #3e3e42;
+			font-size: 14px;
+		}
+		button {
+			padding: 10px 20px;
+			background: #0e639c;
+			color: #fff;
+			border: none;
+			cursor: pointer;
+		}
+		button:hover { background: #1177bb; }
+		.result {
+			background: #252526;
+			border: 1px solid #3e3e42;
+			margin-bottom: 15px;
+			padding: 15px;
+			border-radius: 3px;
+		}
+		.selector {
+			color: #ce9178;
+			font-weight: bold;
+			margin-bottom: 10px;
+			font-size: 13px;
+		}
+		.properties {
+			color: #9cdcfe;
+			font-size: 12px;
+			line-height: 1.6;
+		}
+		.prop-name { color: #9cdcfe; }
+		.prop-value { color: #ce9178; }
+		.search-term { background-color: rgba(206, 145, 120, 0.3); }
+		.note {
+			background: #1e1e1e;
+			border-left: 3px solid #0e639c;
+			padding: 10px 15px;
+			margin: 20px 0;
+			font-size: 13px;
+			line-height: 1.6;
+		}
+		.stats {
+			color: #858585;
+			font-size: 12px;
+			margin-top: 10px;
+		}
+	</style>
+</head>
+<body>
+	<h1>CSS Finder - Search for Element Styles</h1>
+	
+	<div class="note">
+		<strong>How to use:</strong><br>
+		• Type a class name (e.g., <code>project-card</code>, <code>wrapper</code>, <code>button</code>)<br>
+		• Type a property (e.g., <code>margin</code>, <code>padding</code>, <code>color</code>)<br>
+		• See all CSS rules for that element/property across ALL media queries
+	</div>
+
+	<div class="search-box">
+		<input id="searchInput" type="text" placeholder="Search for class, id, element, or property... (e.g. 'project-card margin' or 'wrapper padding')">
+		<button onclick="search()">Search</button>
+	</div>
+
+	<div id="results"></div>
+
+	<script>
+		let cssRules = [];
+
+		// Fetch the main.css file
+		fetch('assets/css/main.css')
+			.then(response => response.text())
+			.then(css => {
+				parseCSS(css);
+				console.log(`Loaded ${cssRules.length} CSS rules`);
+			})
+			.catch(err => console.error('Error loading CSS:', err));
+
+		function parseCSS(css) {
+			// Simple CSS parser - extracts selector and properties
+			const ruleRegex = /([^{]+)\s*\{([^}]+)\}/g;
+			let match;
+
+			while ((match = ruleRegex.exec(css)) !== null) {
+				const selector = match[1].trim();
+				const propertiesText = match[2];
+				
+				const properties = {};
+				const propRegex = /([^:]+):([^;]+);/g;
+				let propMatch;
+				
+				while ((propMatch = propRegex.exec(propertiesText)) !== null) {
+					const propName = propMatch[1].trim();
+					const propValue = propMatch[2].trim();
+					properties[propName] = propValue;
+				}
+
+				if (Object.keys(properties).length > 0) {
+					cssRules.push({
+						selector: selector,
+						properties: properties
+					});
+				}
+			}
+		}
+
+		function search() {
+			const query = document.getElementById('searchInput').value.toLowerCase().trim();
+			const resultsDiv = document.getElementById('results');
+			resultsDiv.innerHTML = '';
+
+			if (!query) {
+				resultsDiv.innerHTML = '<div class="note">Type something to search...</div>';
+				return;
+			}
+
+			const queries = query.split(' ').filter(q => q);
+			let matches = cssRules;
+
+			// Filter by all query parts
+			for (const q of queries) {
+				matches = matches.filter(rule => {
+					const selectorMatch = rule.selector.toLowerCase().includes(q);
+					const propMatch = Object.keys(rule.properties).some(prop => 
+						prop.toLowerCase().includes(q) || 
+						rule.properties[prop].toLowerCase().includes(q)
+					);
+					return selectorMatch || propMatch;
+				});
+			}
+
+			if (matches.length === 0) {
+				resultsDiv.innerHTML = '<div class="note">No CSS rules found. Try a different search term.</div>';
+				return;
+			}
+
+			// Group by selector
+			const grouped = {};
+			matches.forEach(rule => {
+				if (!grouped[rule.selector]) {
+					grouped[rule.selector] = [];
+				}
+				grouped[rule.selector].push(rule.properties);
+			});
+
+			// Display results
+			let count = 0;
+			for (const selector in grouped) {
+				count++;
+				const div = document.createElement('div');
+				div.className = 'result';
+				
+				let html = `<div class="selector">${selector}</div>`;
+				html += '<div class="properties">';
+				
+				// Get unique properties from all rules with this selector
+				const allProps = {};
+				grouped[selector].forEach(props => {
+					Object.assign(allProps, props);
+				});
+
+				for (const prop in allProps) {
+					const value = allProps[prop];
+					const highlighted = highlightQuery(prop + ': ' + value, queries);
+					html += `<div>${highlighted}</div>`;
+				}
+				
+				html += '</div>';
+				div.innerHTML = html;
+				resultsDiv.appendChild(div);
+			}
+
+			const stats = document.createElement('div');
+			stats.className = 'stats';
+			stats.textContent = `Found ${count} CSS rule(s)`;
+			resultsDiv.appendChild(stats);
+		}
+
+		function highlightQuery(text, queries) {
+			let highlighted = text;
+			for (const q of queries) {
+				const regex = new RegExp(`(${q})`, 'gi');
+				highlighted = highlighted.replace(regex, '<span class="search-term">$1</span>');
+			}
+			return highlighted;
+		}
+
+		// Allow Enter key
+		document.getElementById('searchInput').addEventListener('keypress', (e) => {
+			if (e.key === 'Enter') search();
+		});
+	</script>
+</body>
+</html>
